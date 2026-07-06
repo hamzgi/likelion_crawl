@@ -160,7 +160,7 @@ def generate_html(rows: list[dict], out_path: Path, title: str) -> None:
       </tr>
     </thead>
     <tbody>
-{rows}
+  __ROWS_PLACEHOLDER__
     </tbody>
   </table>
 
@@ -185,7 +185,10 @@ def generate_html(rows: list[dict], out_path: Path, title: str) -> None:
   </script>
 </body>
 </html>
-""".replace("{rows}", "\n".join(table_rows))
+"""
+
+    # 안전하게 자리표시자 교체
+    html_doc = html_doc.replace("__ROWS_PLACEHOLDER__", "\n".join(table_rows))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html_doc, encoding="utf-8")
