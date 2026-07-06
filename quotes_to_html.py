@@ -173,7 +173,7 @@ def generate_html(rows: list[dict], out_path: Path, title: str) -> None:
       rows.sort((a, b) => {{
         const A = a.children[colIndex].innerText.trim();
         const B = b.children[colIndex].innerText.trim();
-        return A.localeCompare(B, 'ko') * (asc ? 1 : -1);
+        return A.localeCompare(B, 'en') * (asc ? 1 : -1);
       }});
       rows.forEach(r => tbody.appendChild(r));
       table.setAttribute('data-sort-' + colIndex, asc ? 'asc' : 'desc');
