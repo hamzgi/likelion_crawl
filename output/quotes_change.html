@@ -1,0 +1,54 @@
+
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quotes - tag: change</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; padding: 24px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: 12px 8px; border: 1px solid #ddd; text-align: left; }
+    th { background: #0b5fff; color: white; cursor: pointer; user-select: none; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    caption { font-size: 1.2rem; margin-bottom: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Quotes - tag: change</h1>
+  <p>CSV에서 변환된 결과 — 열 클릭으로 정렬 가능합니다.</p>
+  <table id="quotesTable">
+    <thead>
+      <tr>
+        <th data-col="0">명언</th>
+        <th data-col="1">저자</th>
+        <th data-col="2">생년월일</th>
+        <th data-col="3">출생지</th>
+      </tr>
+    </thead>
+    <tbody>
+[{'quote': '“The world as we have created it is a process of our thinking. It cannot be changed without changing our thinking.”', 'author': 'Albert Einstein', 'born_date': 'March 14, 1879', 'born_location': 'in Ulm, Germany'}]
+    </tbody>
+  </table>
+
+  <script>
+    // 간단한 테이블 정렬 (문자열 기준)
+    function sortTable(table, colIndex) {
+      const tbody = table.tBodies[0];
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const asc = table.getAttribute('data-sort-' + colIndex) !== 'asc';
+      rows.sort((a, b) => {
+        const A = a.children[colIndex].innerText.trim();
+        const B = b.children[colIndex].innerText.trim();
+        return A.localeCompare(B, 'ko') * (asc ? 1 : -1);
+      });
+      rows.forEach(r => tbody.appendChild(r));
+      table.setAttribute('data-sort-' + colIndex, asc ? 'asc' : 'desc');
+    }
+
+    document.querySelectorAll('#quotesTable th').forEach(th => {
+      th.addEventListener('click', () => sortTable(document.getElementById('quotesTable'), Number(th.dataset.col)));
+    });
+  </script>
+</body>
+</html>
